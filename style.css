@@ -7,16 +7,15 @@
 
 body {
   margin: 0;
-  font-family:'Geist Pixel';
+  font-family: "Handjet", sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-header {
+#header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
 }
 

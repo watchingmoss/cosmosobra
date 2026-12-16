@@ -6,9 +6,14 @@
   // Si una imagen es más grande que esto (en su lado mayor), se reduce al insertarla.
   const LADO_MAX_INICIAL = 360;
 
+  const retoEl = document.getElementById("reto");
+  const elegido = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; retoEl.textContent = elegido;
+
   const zona = document.getElementById("zona-lienzo");
   const contenedor = document.getElementById("lienzo");
   const banco = document.getElementById("banco");
+
+  
 
   // ---------- Konva ----------
   const stage = new Konva.Stage({ container: "lienzo", width: W, height: H });
