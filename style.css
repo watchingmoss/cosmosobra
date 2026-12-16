@@ -1,10 +1,13 @@
-* { box-sizing: border-box; }
+
+* {
+    cursor: url(https://cur.cursors-4u.net/nature/nat-8/nat710.cur), auto !important;
+} /* End https://www.cursors-4u.com */
+
+* { box-sizing: border-box; } /* igual que Bootstrap; solo hace falta si no lo cargas */
 
 body {
   margin: 0;
   font-family:'Geist Pixel';
-  background: #f4f1ec;
-  color: #2b2b2b;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -17,23 +20,13 @@ header {
   justify-content: space-between;
   gap: 8px 16px;
   padding: 10px 16px;
-  background: #fff;
-  border-bottom: 1px solid #ddd;
 }
-h1 { font-size: 1.1rem; margin: 0; }
 
-.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
-button {
-  font: inherit;
-  padding: 6px 12px;
-  border: 1px solid #bbb;
-  background: #fafafa;
-  border-radius: 6px;
-  cursor: pointer;
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
-button:hover { background: #eee; }
-button.primario { background: #2b2b2b; color: #fff; border-color: #2b2b2b; }
-button.primario:hover { background: #444; }
 
 main {
   flex: 1;
@@ -43,6 +36,7 @@ main {
   min-height: 0;
 }
 
+/* ---------- Banco de piezas ---------- */
 #banco {
   width: 190px;
   flex-shrink: 0;
@@ -51,25 +45,18 @@ main {
   align-content: start;
   gap: 8px;
   padding: 8px;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
   overflow-y: auto;
-  max-height: calc(100vh - 90px);
+  max-height: calc(100vh - 90px); /* 90px ≈ alto del header + márgenes */
 }
 #banco .pieza {
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #ccc;
-  border-radius: 6px;
-  background: #fcfcfc;
   padding: 4px;
   cursor: grab;
-  touch-action: none;
+  touch-action: none; /* necesario para poder arrastrar con el dedo */
 }
-#banco .pieza:hover { border-color: #888; }
 #banco .pieza img {
   max-width: 100%;
   max-height: 100%;
@@ -77,6 +64,7 @@ main {
   user-select: none;
 }
 
+/* ---------- Lienzo ---------- */
 #zona-lienzo {
   flex: 1;
   display: flex;
@@ -86,26 +74,29 @@ main {
   min-width: 0;
 }
 #lienzo {
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.08);
-  touch-action: none;
   max-width: 100%;
 }
-.ayuda { margin: 0; font-size: .85rem; color: #777; text-align: center; }
+#lienzo,
+#lienzo * {
+  touch-action: none; /* el dedo mueve las piezas en vez de desplazar la página */
+}
+.ayuda {
+  margin: 0;
+  text-align: center;
+}
 
-/* Imagen fantasma mientras se arrastra desde el banco */
+/* Imagen fantasma mientras se arrastra una pieza desde el banco */
 #fantasma {
   position: fixed;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 2000; /* por encima de los componentes de Bootstrap (hasta 1090) */
   opacity: .8;
   transform: translate(-50%, -50%);
   max-width: 120px;
   max-height: 120px;
 }
 
+/* ---------- Pantallas pequeñas ---------- */
 @media (max-width: 700px) {
   main { flex-direction: column; }
   #banco {
