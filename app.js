@@ -63,8 +63,8 @@ function ajustar() {
   function agregarPieza(src, x, y) {
     const img = new Image();
     img.onload = () => {
-      let w = img.naturalWidth || 200;
-      let h = img.naturalHeight || 200;
+      let w = img.naturalWidth || 150;
+      let h = img.naturalHeight || 150;
       const k = Math.min(1, LADO_MAX_INICIAL / Math.max(w, h));
       w *= k;
       h *= k;

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,32 +12,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <header>
-    <h1>Creador de rostros</h1>
-    <div class="acciones">
-      <button id="btn-frente"><i class="fa-solid fa-arrow-up"></i></button>
-      <button id="btn-atras"><i class="fa-solid fa-arrow-down"></i></button>
-      <button id="btn-borrar"><i class="fa-solid fa-trash-can"></i></button>
-      <button id="btn-exportar"><i class="fa-solid fa-file-export"></i></button>
+  <header class="bg-dark m-2 p-2 rounded-1">
+    <h1 class="text-danger">INTENTA RECREAR:</h1>
+    <div class="acciones p-2">
+      <button id="btn-frente" class="btn btn-danger m-1"><i class="fa-solid fa-arrow-up"></i></button>
+      <button id="btn-atras" class="btn btn-danger m-1"><i class="fa-solid fa-arrow-down"></i></button>
+      <button id="btn-borrar" class="btn btn-danger m-1"><i class="fa-solid fa-trash-can"></i></button>
+      <button id="btn-exportar" class="btn btn-danger m-1"><i class="fa-solid fa-file-export"></i></button>
     </div>
   </header>
 
-  <main>
-    <aside id="banco" aria-label="Banco de piezas"></aside>
-    <section id="zona-lienzo">
-      <div id="lienzo"></div>
-      <p class="ayuda">Arrastra piezas al lienzo. Toca una para escalarla o rotarla.</p>
+  <div class="row">
+    <section id="zona-lienzo" class="col-sm-8 m-0">
+      <div id="lienzo" class="card"></div>
+      <p class="ayuda small text-muted">Arrastra piezas al lienzo. Toca una para escalarla o rotarla.</p>
     </section>
-  </main>
-  
-  <button id="btn-limpiar" title="Vaciar el lienzo" style="height:fit-content; width: fit-content; position:absolute; right:0; bottom:0; margin: 10px;" >Limpiar lienzo</button>
+    <div class="col-sm-2 m-0" id="banco" aria-label="Banco de piezas"></div>
+  </div>
 
-  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+  <button id="btn-limpiar" title="Vaciar el lienzo"
+    style="height:fit-content; width: fit-content;" class="btn btn-dark float-left m-2">Limpiar
+    lienzo</button>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
   <script src="https://unpkg.com/konva@9/konva.min.js"></script>
   <script src="piezas.js"></script>
   <script src="app.js"></script>
-  
+
 
 </body>
+
 </html>

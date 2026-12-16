@@ -18,42 +18,34 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 10px 16px;
 }
 
 .acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
 }
 
 main {
   flex: 1;
   display: flex;
-  gap: 12px;
-  padding: 12px;
   min-height: 0;
 }
 
 /* ---------- Banco de piezas ---------- */
 #banco {
-  width: 190px;
+  width: 200px;
   flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   align-content: start;
-  gap: 8px;
-  padding: 8px;
   overflow-y: auto;
-  max-height: calc(100vh - 90px); /* 90px ≈ alto del header + márgenes */
+  max-height: calc(100vh - 160px); /* 90px ≈ alto del header + márgenes */
 }
 #banco .pieza {
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
   cursor: grab;
   touch-action: none; /* necesario para poder arrastrar con el dedo */
 }
@@ -70,9 +62,6 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
 #lienzo {
   max-width: 100%;
 }
@@ -92,16 +81,17 @@ main {
   z-index: 2000; /* por encima de los componentes de Bootstrap (hasta 1090) */
   opacity: .8;
   transform: translate(-50%, -50%);
-  max-width: 120px;
-  max-height: 120px;
+  max-width: 100px;
+  max-height: 100px;
 }
 
 /* ---------- Pantallas pequeñas ---------- */
-@media (max-width: 700px) {
+@media (max-width: 500px) {
   main { flex-direction: column; }
   #banco {
     width: 100%;
     grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
     max-height: 150px;
   }
+}
 }
