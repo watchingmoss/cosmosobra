@@ -40,7 +40,6 @@ body {
   align-items: center;
   justify-content: center;
   cursor: grab;
-  touch-action: pan-x;    /* swipe horizontal = scroll; arrastre hacia arriba = mover pieza */
 }
 #banco .pieza img {
   max-width: 100%;
@@ -55,13 +54,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  overflow-y: auto;
+  overflow-x: auto;
 }
 #lienzo {
-  max-width: 100%;
-}
-#lienzo,
-#lienzo * {
-  touch-action: none; /* el dedo mueve las piezas en vez de desplazar la página */
+  max-width: 80%;
+  overflow: hidden;
 }
 
 /* Imagen fantasma mientras se arrastra una pieza desde el banco */

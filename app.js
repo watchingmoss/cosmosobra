@@ -50,7 +50,6 @@
     stage.scale({ x: esc, y: esc });
     stage.batchDraw();
   }
-  new ResizeObserver(ajustar).observe(zona);
 
   // ---------- Selección ----------
   function seleccionar(nodo) {
