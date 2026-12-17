@@ -28,19 +28,21 @@
 
   <div class="container flex" style="flex:1;">
     <div class="row">
-      <div class="float m-1 p-2 col-sm-2">
-    <p class="ayuda small text-muted text-lowercase"><b>Arrastra piezas al lienzo. <br> Toca para escalar o rotar.<br>
-        Recarga la página para una nueva prompt</b></p>
-    <button id="btn-limpiar" title="Vaciar el lienzo" class="btn btn-dark text-uppercase">Limpiar lienzo</button>
-    </div>
-      <section id="zona-lienzo" class="col-sm-6 m-0">
+      <div class="col-sm-4 m-0" id="banco" aria-label="Banco de piezas"></div>
+      <section id="zona-lienzo" class="col-sm-7 m-2">
         <div id="lienzo" class="card" style="height: 700px; width: 600px"></div>
       </section>
-      <div class="col-sm-4 m-0" id="banco" aria-label="Banco de piezas"></div>
+      <div class="float-end p-2 col-sm-2">
+        <p class="ayuda small text-muted text-lowercase"><b>Arrastra piezas al lienzo. <br> Toca para escalar o
+            rotar.<br>
+            Recarga la página para una nueva prompt</b></p>
+        <button id="btn-limpiar" style="text-align: center;" title="Vaciar el lienzo"
+          class="btn btn-dark  w-100 text-uppercase">Limpiar lienzo</button>
+      </div>
     </div>
   </div>
 
-  
+
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
