@@ -40,18 +40,17 @@
   stage.add(capaFondo, capa);
 
   // Ajusta el lienzo al ancho disponible (útil en celulares)
-function ajustar() {
-  const arriba = zona.getBoundingClientRect().top + window.scrollY;
-  const anchoDisp = zona.clientWidth - 2;
-  const altoDisp = window.innerHeight - arriba - 50; // deja espacio al texto de ayuda
-  const esc = Math.max(0.3, Math.min(1, anchoDisp / W, altoDisp / H));
-  stage.width(W * esc);
-  stage.height(H * esc);
-  stage.scale({ x: esc, y: esc });
-  stage.batchDraw();
-}
-  ajustar();
-  window.addEventListener("resize", ajustar);
+  const movil = matchMedia("(max-width: 700px)");
+  function ajustar() {
+    const anchoDisp = zona.clientWidth - 2;
+    const altoDisp = movil.matches ? Infinity : zona.clientHeight - 2;
+    const esc = Math.max(0.3, Math.min(1, anchoDisp / W, altoDisp / H));
+    stage.width(W * esc);
+    stage.height(H * esc);
+    stage.scale({ x: esc, y: esc });
+    stage.batchDraw();
+  }
+  new ResizeObserver(ajustar).observe(zona);
 
   // ---------- Selección ----------
   function seleccionar(nodo) {
