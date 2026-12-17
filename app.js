@@ -1,7 +1,7 @@
 (() => {
   // Tamaño lógico del lienzo (el PNG exportado sale a 2x de esto: 1200 x 1400 px)
   const W = 600;
-  const H = 700;
+  const H = 600;
   const CALIDAD_EXPORT = 2;
   // Si una imagen es más grande que esto (en su lado mayor), se reduce al insertarla.
   const LADO_MAX_INICIAL = 360;
