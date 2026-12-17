@@ -40,7 +40,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: grab;
-  touch-action: none; /* necesario para poder arrastrar con el dedo */
+  touch-action: pan-x;    /* swipe horizontal = scroll; arrastre hacia arriba = mover pieza */
 }
 #banco .pieza img {
   max-width: 100%;
@@ -62,10 +62,6 @@ body {
 #lienzo,
 #lienzo * {
   touch-action: none; /* el dedo mueve las piezas en vez de desplazar la página */
-}
-.ayuda {
-  margin: 0;
-  text-align: center;
 }
 
 /* Imagen fantasma mientras se arrastra una pieza desde el banco */
