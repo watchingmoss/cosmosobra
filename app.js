@@ -39,17 +39,6 @@
   capa.add(tr);
   stage.add(capaFondo, capa);
 
-  // Ajusta el lienzo al ancho disponible (útil en celulares)
-  const movil = matchMedia("(max-width: 700px)");
-  function ajustar() {
-    const anchoDisp = zona.clientWidth - 2;
-    const altoDisp = movil.matches ? Infinity : zona.clientHeight - 2;
-    const esc = Math.max(0.3, Math.min(1, anchoDisp / W, altoDisp / H));
-    stage.width(W * esc);
-    stage.height(H * esc);
-    stage.scale({ x: esc, y: esc });
-    stage.batchDraw();
-  }
 
   // ---------- Selección ----------
   function seleccionar(nodo) {
